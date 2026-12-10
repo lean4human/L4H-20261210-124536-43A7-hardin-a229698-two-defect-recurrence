@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124536-43A7-hardin-a229698-two-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the colourings of a $5\\times n$ array by $0,1,2$ with exactly two monochromatic bonds. Number the rows and columns from zero. The bonds join $(i,j)$ to $(i,j+1)$ and $(i,j+1)$ to $(i+1,j)$ whenever both cells are in the array. Read the cells in row-major order, with rank $in+j$. Each occurrence of a colour must be preceded by an occurrence of every smaller colour. A colour may be unused.\n\nDoes the empirical recurrence in OEIS A229698 hold for every integer $n\\ge 28$?\n\n$$\n\\begin{aligned}\na(n)&=48a(n-1) - 960a(n-2) + 10468a(n-3) - 68685a(n-4) \\\\\n&\\quad {} + 282276a(n-5) - 718624a(n-6) + 997536a(n-7) - 166467a(n-8) \\\\\n&\\quad {} - 2005784a(n-9) + 3520224a(n-10) - 1956780a(n-11) - 1660207a(n-12) \\\\\n&\\quad {} + 3547332a(n-13) - 2236608a(n-14) - 28632a(n-15) + 1014720a(n-16) \\\\\n&\\quad {} - 774528a(n-17) + 307392a(n-18) - 71424a(n-19) + 9216a(n-20) \\\\\n&\\quad {} - 512a(n-21) .\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A229698 recurrence for five-row two-defect colourings",
+          "value": "The recurrence determines every later count from the preceding 21 counts once the initial terms through index 27 are known."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，设 $a(n)$ 为用 $0,1,2$ 给 $5\\times n$ 阵列着色、且恰有两条同色边的方案数。行列均从零编号。若端点都在阵列内，则连边 $(i,j)$ 与 $(i,j+1)$，以及 $(i,j+1)$ 与 $(i+1,j)$。按行优先顺序读取格子，格子 $(i,j)$ 的序号为 $in+j$。每次出现某种颜色时，所有编号更小的颜色都必须已出现。允许有颜色未使用。\n\nOEIS A229698 中的下列经验递推式是否对每个整数 $n\\ge 28$ 成立？\n\n$$\n\\begin{aligned}\na(n)&=48a(n-1) - 960a(n-2) + 10468a(n-3) - 68685a(n-4) \\\\\n&\\quad {} + 282276a(n-5) - 718624a(n-6) + 997536a(n-7) - 166467a(n-8) \\\\\n&\\quad {} - 2005784a(n-9) + 3520224a(n-10) - 1956780a(n-11) - 1660207a(n-12) \\\\\n&\\quad {} + 3547332a(n-13) - 2236608a(n-14) - 28632a(n-15) + 1014720a(n-16) \\\\\n&\\quad {} - 774528a(n-17) + 307392a(n-18) - 71424a(n-19) + 9216a(n-20) \\\\\n&\\quad {} - 512a(n-21) .\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229698 五行双缺陷染色递推式",
+          "value": "给定截至第 27 项的初始值后，这一递推式用前 21 项确定此后的每一项计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229698, FORMULA, the empirical recurrence beginning “Empirical: a(n) = 48*a(n-1)” and ending “for n > 27”. NAME specifies the array and colour order. OFFSET gives starting index 1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the empirical recurrence in OEIS A229698. TrureTuring proves the full recurrence as D5.S3.StatisticalMechanics.Potts.StripDefectsWide.A229698.HardinA229698Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "d0860d53501600808f57dedb91bcd38661b69589",
+        "sha256": "2fc533bc8d134e097a2ebf2ad12cd0171886b5f2d409a4ee2c513e2a5e77fc05"
+      },
+      "state": "preparing",
+      "target_digest": "765b04da5f53074080a4ffa368363c053c6da1299c439d77d4af39682c04dab3"
+    }
+  }
 }
