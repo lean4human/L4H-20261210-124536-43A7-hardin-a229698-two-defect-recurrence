@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At width one there are five cells and no bonds, yielding zero qualifying arrays. Width zero is a total-function extension unused by the recurrence.",
+      "clause": "finite-array-domain",
+      "conclusion": "The cardinality of the finite filtered set counts each admissible array once. Its natural value represents a(n).",
+      "definitions": "An element of Fin 5 × Fin n → Fin 3 assigns exactly one of colours 0, 1, 2 to every cell. Fin indexes the five rows and the n columns from zero.",
+      "dependencies": "The finite function space and its enumeration come from Mathlib. Defect and canonical filters are defined in the same frozen file.",
+      "hypotheses": "Height five and an alphabet of three available colours are fixed. The filter places no surjectivity constraint on a colouring.",
+      "nonvacuity": "The source exhibits width-three arrays satisfying the constraints. Every positive width defines a finite domain of functions.",
+      "quantifiers": "The source defines a count for each positive integral width n. The Lean function accepts each natural width and the recurrence uses only positive widths.",
+      "scope_and_credit": "Hardin defines the five-row, three-colour count in A229698 NAME. OFFSET begins at one. The finite function type implements that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column has no successor. The last antidiagonal row pair is (4,3) in left-to-right order. Width one has no adjacent column pair.",
+      "clause": "open-ha-geometry",
+      "conclusion": "Each eligible unordered edge is represented once by its endpoint in the left column paired with its endpoint in the right column.",
+      "definitions": "The left-column and right-column row pairs are (i,i) and (i+1,i). The nine listed pairs comprise five horizontals and four antidiagonals.",
+      "dependencies": "The pair set supplies the local geometry and List.ofFn supplies the ordered columns. The internal tail recursion sums the contributions once per adjacent pair.",
+      "hypotheses": "Fin bounds both row endpoints, the list tail visits successive columns only, and the count sets the within-column bond set to empty.",
+      "nonvacuity": "At any width of at least two the first adjacent column pair contributes nine edges, including the antidiagonal from (0,1) to (1,0).",
+      "quantifiers": "For each consecutive in-bounds column pair, every in-bounds row contributes a horizontal bond and every in-bounds pair of consecutive rows contributes an antidiagonal bond.",
+      "scope_and_credit": "Hardin’s NAME specifies horizontal and antidiagonal connectivity. Its width-three example agrees with the endpoint convention in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty bond set contributes zero, including the empty within-column set used at each column of the array.",
+      "clause": "monochromatic-bond",
+      "conclusion": "Taking the cardinality of the filtered set counts one defect for each bond with matching endpoint colours.",
+      "definitions": "A pair belongs to the filtered set exactly when the colour of its left endpoint equals the colour of its right endpoint.",
+      "dependencies": "The local definition uses Finset.filter, Finset.card, and decidable equality on the finite colour type.",
+      "hypotheses": "The row pair records two in-bounds cells of the array. The count takes the within-column row-pair set to be empty.",
+      "nonvacuity": "The first width-three example has equal colours at cells (2,2) and (3,1), so this antidiagonal bond contributes one.",
+      "quantifiers": "At each consecutive pair of columns the filter checks every row pair in the specified bond set.",
+      "scope_and_credit": "The frozen README explains the meaning of mistake in Hardin’s NAME, with the width-three examples providing a direct check.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Totals zero and one fail the equality, and totals above two also fail. The first swept column contributes zero from the empty within-column set.",
+      "clause": "exactly-two-defects",
+      "conclusion": "The filter includes every canonical array with exactly two monochromatic bonds. Its cardinality gives the required count.",
+      "definitions": "A bond contributes one exactly when the two endpoint colours agree, because hardinA229698BondDefects filters the row-pair set by endpoint equality.",
+      "dependencies": "The frozen bond filter, column-tail recursion and empty within-column set implement the sum of edge contributions before the exact-budget test.",
+      "hypotheses": "The filter imposes equality of the sum to two and conjoins canonicality. It allows every permitted array with exactly that budget.",
+      "nonvacuity": "The first width-three array in A229698 EXAMPLE has two agreeing antidiagonal pairs and no agreeing horizontal pairs, supplying an admissible array.",
+      "quantifiers": "The defect total is computed separately for each array in the finite domain, over all bonds prescribed by its width.",
+      "scope_and_credit": "Hardin’s NAME says exactly two mistakes. The frozen assumptions define a monochromatic bond by endpoint equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of any nonempty canonical array is zero. A colouring may omit a final segment of the ordered colour alphabet.",
+      "clause": "row-major-canonicality",
+      "conclusion": "The predicate selects the row-major normalized colourings and the count combines it conjunctively with the exact two-defect test.",
+      "definitions": "The order lifted through finProdFinEquiv in the count has rank i*n+j. This is the row-major order even though the defect sum sweeps columns.",
+      "dependencies": "The local canonical predicate is instantiated with the lifted Mathlib order on Fin 5 × Fin n, independently of the order of the defect traversal.",
+      "hypotheses": "For each occupied colour b, every smaller colour has already appeared at its first occurrence. There is no requirement that all three colours appear.",
+      "nonvacuity": "The source’s first width-three example first introduces colours 0, then 1, then 2 in row-major order, and satisfies the exact two-defect test.",
+      "quantifiers": "The Lean predicate universally quantifies a cell and each smaller colour, and existentially quantifies a strictly earlier cell of that smaller colour.",
+      "scope_and_credit": "Hardin’s row-major 0..2 introduction convention is the source of the normalization. The frozen file gives its explicit earlier-witness predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 even the last right argument is a count at width seven. Casting preserves zero counts and gives signed arithmetic on those counts.",
+      "clause": "integer-count-equality",
+      "conclusion": "The Lean equality compares the count on the left to the signed linear combination on the right, with ordinary integer subtraction.",
+      "definitions": "Counts are cardinalities in ℕ and the displayed coercions interpret them in ℤ before multiplication, addition and subtraction.",
+      "dependencies": "Mathlib supplies ℕ, ℤ and their cast. The card and bond operations defining the counts use the frozen definitions.",
+      "hypotheses": "Each sequence argument denotes the same canonical two-defect count. Both sides cast these natural cardinalities to integers.",
+      "nonvacuity": "The integer coefficient and count expressions are defined at each t, including t = 0. The assertion is an ordinary equality of integers.",
+      "quantifiers": "At every recurrence index, integer arithmetic applies to the left count and to each of the twenty-one right counts.",
+      "scope_and_credit": "The negative signs are Hardin’s empirical FORMULA. Interpreting the natural counts in ℤ preserves that intended signed equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = 0 yields the first required equality at n = 28. The smallest argument there is n − 21 = 7, above the source offset.",
+      "clause": "universal-index-range",
+      "conclusion": "The fixed proposition asserts the positive recurrence equality for every index in the full requested range.",
+      "definitions": "The displayed index n corresponds to t + 28 in Lean. The first right argument t + 27 equals n − 1.",
+      "dependencies": "The range correspondence is arithmetic on natural indices. Its statement requires neither the prior solution nor an extra recurrence assumption.",
+      "hypotheses": "The lower bound n ≥ 28 is exactly OEIS FORMULA’s n > 27. The reindexing adds no assumptions on width or on the selected counts.",
+      "nonvacuity": "The universal quantifier has a boundary instance t = 0 and instances at arbitrarily large indices, all with positive count widths.",
+      "quantifiers": "Every integer n ≥ 28 equals t + 28 for a unique natural number t. The target quantifies over every such t.",
+      "scope_and_credit": "The n > 27 threshold comes from Hardin’s FORMULA. The portal question fixes the positive validity proposition for that empirical assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 28 the lagged widths run from 27 through 7 with no out-of-domain terms. The equality retains all twenty-one lags at every width.",
+      "clause": "twenty-one-lag-recurrence",
+      "conclusion": "All twenty-one signed coefficients and lags agree with OEIS FORMULA and the frozen proposition, from +48 at lag one through −512 at lag twenty-one.",
+      "definitions": "Each displayed a(n−k) denotes the canonical array count at that width. The corresponding Lean argument is t + (28 − k).",
+      "dependencies": "The target uses the local count and integer arithmetic. The separately cited fixed TrureTuring result supplies a proof of this entire equality.",
+      "hypotheses": "Every term uses the same five-row, horizontal and antidiagonal, two-defect, three-colour count with open boundaries and row-major normalization.",
+      "nonvacuity": "The formula applies to the explicitly defined finite count and every permitted t supplies twenty-one defined previous counts.",
+      "quantifiers": "At each permitted index the equality uses one current term and the twenty-one lagged terms with k ranging from one to twenty-one.",
+      "scope_and_credit": "Hardin recorded the formula as empirical. TrureTuring supplies the positive universal proof, with scope confined to the recurrence displayed here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3a2606108ad911a4bfb610b0850bdd6294c311d9cb4e5aa3dc4d182a347a980",
+  "repository": "lean4human/L4H-20261210-124536-43A7-hardin-a229698-two-defect-recurrence",
+  "reviewer_operation": "site-review-2IxTaSnUHsrjZsx0aQVIjLl3V_9iHCVhER9_Z9t1Zf4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight source clauses account for the entire mathematical statement and assumptions in the frozen README. Hardin’s NAME, OFFSET, FORMULA and EXAMPLE support the finite domain, in-bounds bond geometry, endpoint equality and exact budget, and row-major colour order. The recurrence quantifies over every integer width from 28, casts natural counts to integers, and retains each of the twenty-one signed lag terms. A229698 COMMENTS identifies this sequence as row 5 of the parent table. The linked related entries change the defect budget or dimensions. The pinned TrureTuring theorem proves the positive equality throughout the same index range.",
+  "source_digest": "2fc533bc8d134e097a2ebf2ad12cd0171886b5f2d409a4ee2c513e2a5e77fc05",
+  "target_id": "proposition"
+}

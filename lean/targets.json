@@ -24,6 +24,30 @@
           "value": "给定截至第 27 项的初始值后，这一递推式用前 21 项确定此后的每一项计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Open bonds require two in-bounds endpoints. Width one has zero bonds. At the initial recurrence width 28 the right arguments are all at least seven.",
+        "correspondence": {
+          "conclusion": "For every permitted width the integer count equals the full signed combination of twenty-one preceding counts with the recorded coefficients.",
+          "correspondence": "Substituting n = t + 28 matches each signed displayed term to its exact frozen Lean term. The positive target uses the literal finite count.",
+          "definitions": "Fin 5 × Fin n → Fin 3 enumerates the arrays. Consecutive columns and the nine row pairs encode open horizontal and antidiagonal bonds. The lifted rank determines colour introductions.",
+          "hypotheses": "Height is five, the alphabet is 0, 1, 2, the number of agreeing bonds is exactly two, and colour introductions follow row-major order. The recurrence begins at width 28.",
+          "reviewer": "site-review-2IxTaSnUHsrjZsx0aQVIjLl3V_9iHCVhER9_Z9t1Zf4",
+          "scope": "A229698 FORMULA contains a single empirical recurrence. The parent table A229694 and separate one-defect or different-dimension sequences are outside this target.",
+          "source_statement": "A229698 NAME defines the canonical five-row array count, OFFSET starts at one, and FORMULA records the empirical twenty-one-lag identity for n > 27."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines its array count internally. The proof citation is pinned to TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "Widths in the source are positive integers, arrays are finite functions with values 0, 1, 2, counts are natural, and the recurrence equality lives in ℤ.",
+        "evidence": {
+          "audit_sha256": "5f87edc751964595826359724dd65eb4ab0a03987a68c5b7af07456d47739b0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3a2606108ad911a4bfb610b0850bdd6294c311d9cb4e5aa3dc4d182a347a980"
+        },
+        "nonvacuity": "The domain includes width 28 and all later widths, every count is defined by finite enumeration, and the OEIS entry exhibits eligible width-three arrays.",
+        "preparer": "site-publication-d0860d53501600808f57dedb91bcd38661b69589",
+        "reviewer": "site-review-2IxTaSnUHsrjZsx0aQVIjLl3V_9iHCVhER9_Z9t1Zf4",
+        "source_sha256": "2fc533bc8d134e097a2ebf2ad12cd0171886b5f2d409a4ee2c513e2a5e77fc05",
+        "target_digest": "765b04da5f53074080a4ffa368363c053c6da1299c439d77d4af39682c04dab3"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "d0860d53501600808f57dedb91bcd38661b69589",
         "sha256": "2fc533bc8d134e097a2ebf2ad12cd0171886b5f2d409a4ee2c513e2a5e77fc05"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "765b04da5f53074080a4ffa368363c053c6da1299c439d77d4af39682c04dab3"
     }
   }
